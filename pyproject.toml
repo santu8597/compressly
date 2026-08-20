@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "compressly"
+version = "1.0.0"
+description = "Deterministic, extractive text compression for LLM context windows"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+regex   = ["regex>=2023.0"]
+numpy   = ["numpy>=1.24"]
+tiktoken = ["tiktoken>=0.5"]
+dev     = ["pytest>=7.4", "pytest-cov>=4.1"]
+all     = ["regex>=2023.0", "numpy>=1.24", "tiktoken>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+testpaths   = ["tests"]
+addopts     = "-v --tb=short"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["compressly"]
+omit   = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under   = 90
